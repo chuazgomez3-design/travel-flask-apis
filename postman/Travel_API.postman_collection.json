@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "Travel API",
+    "description": "API REST (Flask + PostgreSQL). Configura la base en `.env` (ver `.env.example`).\n\n**Arranque:** `pip install -r requirements.txt` → `py -3 app.py`\n\n**Postman:** variable `baseUrl` = `http://localhost:5000` (o tu host/puerto).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Listar reservas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/bookings?skip=0&limit=50"
+      }
+    },
+    {
+      "name": "Crear reserva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nombre Ejemplo\",\n  \"email\": \"usuario@example.com\",\n  \"phone\": \"5550100199\",\n  \"address\": \"Calle demo 123\",\n  \"location\": \"Ciudad demo\",\n  \"guests\": 2,\n  \"arrivals\": \"2026-06-01\",\n  \"leaving\": \"2026-06-10\"\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/bookings"
+      }
+    },
+    {
+      "name": "Obtener reserva por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/bookings/1"
+      }
+    },
+    {
+      "name": "Actualizar reserva (parcial)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"guests\": 3\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/bookings/1"
+      }
+    },
+    {
+      "name": "Eliminar reserva",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/bookings/1"
+      }
+    }
+  ]
+}

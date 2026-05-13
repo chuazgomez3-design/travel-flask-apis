@@ -1,0 +1,6 @@
+Flask==3.0.3
+Flask-Cors==5.0.0
+psycopg2-binary==2.9.10
+python-dotenv==1.0.1
+pydantic==2.10.3
+email-validator==2.2.0
